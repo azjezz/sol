@@ -1,0 +1,17 @@
+[package]
+name = "sol-source"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+version.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+ahash = { workspace = true }
+memchr = { workspace = true }

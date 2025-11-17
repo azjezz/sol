@@ -1,0 +1,52 @@
+use serde::Serialize;
+
+use sol_source::HasSourceId;
+use sol_span::HasSpan;
+use sol_span::Span;
+
+use crate::ast::ast::identifier::Identifier;
+use crate::ast::ast::keyword::Keyword;
+use crate::ast::sequence::TokenSeparatedSequence;
+
+#[derive(Debug, Clone, Eq, PartialEq, Hash, Serialize, PartialOrd, Ord)]
+pub struct Implements<'arena> {
+    pub implements: Keyword<'arena>,
+    pub types: TokenSeparatedSequence<'arena, Identifier<'arena>>,
+}
+
+/// Represents `extends` keyword with one or more types.
+///
+/// # Example
+///
+/// ```php
+/// <?php
+///
+/// interface Foo extends Bar, Baz {}
+/// ```
+///
+/// ```php
+/// <?php
+///
+/// class Foo extends Bar {}
+/// ```
+#[derive(Debug, Clone, Eq, PartialEq, Hash, Serialize, PartialOrd, Ord)]
+pub struct Extends<'arena> {
+    pub extends: Keyword<'arena>,
+    pub types: TokenSeparatedSequence<'arena, Identifier<'arena>>,
+}
+
+impl HasSpan for Implements<'_> {
+    fn span(&self) -> Span {
+        let span = self.implements.span();
+
+        span.encompass(&self.types.span(span.source_id(), span.end()))
+    }
+}
+
+impl HasSpan for Extends<'_> {
+    fn span(&self) -> Span {
+        let span = self.extends.span();
+
+        span.encompass(&self.types.span(span.source_id(), span.end()))
+    }
+}

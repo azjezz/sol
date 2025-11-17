@@ -1,0 +1,26 @@
+[package]
+name = "sol-syntax"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sol-span = { workspace = true }
+sol-source = { workspace = true }
+serde = { workspace = true }
+strum = { workspace = true }
+either = { workspace = true }
+paste = { workspace = true }
+ordered-float = { workspace = true, features = ["serde", "rand"] }
+bumpalo = { workspace = true }
+memchr = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

@@ -1,61 +1,38 @@
-/**
- * Example 03: `concurrently` and `defer` (with Result)
- *
- * Demonstrates:
- * - `defer` for scope-exit resource cleanup.
- * - `concurrently` block to run multiple tasks.
- * - Using `Result<T, E>` for File I/O operations.
- * - Nested `match` expressions for handling multiple steps.
- */
-
-use namespace Sol\Async;
-use namespace Sol\IO;
-use namespace Sol\Shell;
-use namespace Sol\DateTime;
-use namespace Sol\File;
-
-use type Sol\Result\Result;
+use Sol\Async;
+use Sol\IO;
+use Sol\Shell;
+use Sol\DateTime;
+use Sol\File;
 
 function main(): void {
     IO\write_line("--- Running `defer` example ---");
 
-    // We'll write to a temporary file
     $filename = "/tmp/sol_test_file.txt";
 
-    $file_result = File\open_write_only($filename);
+    try {
+        $file = File\open_write_only($filename);
+        defer $file->close();
 
-    match $file_result {
-        Result::Error($error) =>  IO\write_error_line("Failed to open file: {}", $error->getMessage()),
-        Result::Ok($file) => success: {
-            // `defer` is placed inside the success block
-            // It will run when this `Ok` block goes out of scope.
-            defer $file->close();
+        try {
+            $file->writeAll("Hello from Sol! This file will be closed automatically.");
 
-            $write_result = $file->writeAll("Hello from Sol! This file will be closed automatically.");
-
-            // We must also check the result of the write operation
-            match $write_result {
-                Result::Ok(_) => IO\write_line("Wrote to dummy file: {}", $filename),
-                Result::Error($error) => IO\write_error_line("Failed to write to file: {:?}"),
-            }
-
-            // $file->close() will be called automatically here.
+            IO\write_line("Wrote to dummy file: {}", $filename);
+        } catch (File\Exception\ExceptionInterface $e) {
+            IO\write_error_line("Failed to write to file: {}", $e->getMessage());
         }
+    } catch (File\Exception\ExceptionInterface $e) {
+        IO\write_error_line("Failed to open file: {}", $e->getMessage());
     }
-
 
     IO\write_line("\n--- Running `concurrently` example ---");
 
     $start = DateTime\Timestamp::monotonic();
 
-    // `concurrently` runs all expressions at the same time and waits for
-    // all of them to finish. It returns a tuple of their results.
-    [$res_a, $res_b, $res_c] = concurrently {
-        // These are all expressions that return a string
-        Shell\execute('sleep', ['1']),
-        Shell\execute('sh', ['-c', 'sleep 0.5 && echo "Middle task finished"']),
-        Shell\execute('sh', ['-c', 'echo "Fastest task finished"']),
-    }
+    ($res_a, $res_b, $res_c) = concurrently {
+        Shell\execute('sleep', vec['1']),
+        Shell\execute('sh', vec['-c', 'sleep 0.5 && echo "Middle task finished"']),
+        Shell\execute('sh', vec['-c', 'echo "Fastest task finished"']),
+    };
 
     $duration = DateTime\Timestamp::monotonic()->since($start);
 

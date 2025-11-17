@@ -1,6 +1,99 @@
 [package]
-name = "sol"
-version = "0.1.0"
+name = "mago"
+version = "2025.11.16"
 edition = "2024"
+authors = ["Seifeddine Gmati <azjezz@carthage.software>"]
+license = "MIT OR Apache-2.0"
+description = "A comprehensive suite of PHP tooling inspired by Rust’s approach, providing parsing, linting, formatting, and more through a unified CLI and library interface."
+repository = "https://github.com/azjezz/sol"
+rust-version = "1.91.1"
+
+[workspace]
+package.edition = "2024"
+package.authors = ["Seifeddine Gmati <azjezz@carthage.software>"]
+package.license = "MIT OR Apache-2.0"
+package.version = "2025.11.16"
+package.homepage = "https://mago.carthage.software"
+package.repository = "https://github.com/azjezz/sol"
+package.rust-version = "1.91.1"
+members = ["crates/*"]
+
+[workspace.lints.clippy]
+large_enum_variant = { level = "allow" }
+print_stdout = { level = "forbid" }
+print_stderr = { level = "forbid" }
+dbg_macro = { level = "forbid" }
+
+[workspace.dependencies]
+sol-atom = { path = "crates/atom", version = "2025.11.16" }
+sol-source = { path = "crates/source", version = "2025.11.16" }
+sol-span = { path = "crates/span", version = "2025.11.16" }
+sol-syntax = { path = "crates/syntax", version = "2025.11.16" }
+tracing = { version = "0.1.40" }
+ahash = { version = "0.8", default-features = false, features = ["compile-time-rng", "std"] }
+serde_json = { version = "1.0.138" }
+serde = { version = "1.0", features = ["derive"] }
+strum = { version = "0.27", features = ["derive"] }
+ordered-float = { version = "5.0", default-features = false, features = ["serde"] }
+pretty_assertions = { version = "1.4.1" }
+either = { version = "1.13.0" }
+codespan-reporting = { version = "0.13.1", features = ["serde", "serialization"] }
+tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
+config = { version = "0.15.4", features = ["toml", "yaml", "json"] }
+toml = "0.9.2"
+num_cpus = "1.16.0"
+regex = "1.11.0"
+cruet = "0.15.0"
+indicatif = { version = "0.18.0" }
+paste = "1.0.15"
+criterion = "0.7.0"
+clap = { version = "4.5.20", features = ["cargo", "derive", "unicode", "wrap_help"] }
+clap_complete = "4.5.59"
+async-walkdir = "2.0.0"
+termtree = "0.5.1"
+wasm-bindgen = "0.2.97"
+serde-wasm-bindgen = "0.6"
+diffy = "0.4.0"
+termcolor = "1.4.1"
+indoc = "2"
+self_update = { version = "0.42.0", features = ["archive-tar", "archive-zip", "compression-flate2"] }
+openssl = { version = "0.10", features = ["vendored"] }
+tempfile = "3.15.0"
+colored = "3.0.0"
+blake3 = "1.8.1"
+memchr = "2.7.4"
+dialoguer = "0.12.0"
+unicode-width = { version = "0.2.0", default-features = false }
+derivative = "2.2.0"
+itertools = "0.14.0"
+indexmap = { version = "2.8.0", features = ["serde"] }
+rand = "0.9.0"
+bitflags = { version = "2.9.1", features = ["serde"] }
+strsim = "0.11.1"
+ariadne = "0.6.0"
+glob = "0.3.2"
+walkdir = "2"
+globset = "0.4"
+rayon = "1.10.0"
+bumpalo = { version = "3", features = ["collections", "serde"] }
+dhat = "0.3"
+ustr = { version = "1.1.0", features = ["serde"] }
+rust-embed = { version = "8.7.2", features = ["interpolate-folder-path", "include-exclude"] }
+bincode = { version = "2.0.1", features = ["serde"] }
+libc = "0.2.175"
+shell-words = "1.1.0"
+ryu = "1.0"
+itoa = "1.0"
+notify = "8.2"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+atty = "0.2"
+serde-sarif = "0.8"
+schemars = { version = "1.1", features = ["preserve_order"] }
 
 [dependencies]
+sol-source = { workspace = true }
+sol-span = { workspace = true }
+sol-syntax = { workspace = true }
+tracing = { workspace = true }
+bumpalo = { workspace = true }
+ahash = { workspace = true }
